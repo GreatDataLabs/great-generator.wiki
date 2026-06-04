@@ -1,0 +1,16 @@
+# Great Generator Wiki
+
+- [Home](Home)
+- [Getting Started](Home#quick-start)
+- [Installation](Home#quick-start)
+- [Domain Packs](Home#supported-domain-packs)
+- [Practical Examples](Home#practical-examples)
+- [Spark and Delta Usage](Home#spark-and-lakehouse-usage)
+- [CDC Simulation](Home#cdc-simulation)
+- [Anomaly Injection](Home#anomaly-injection)
+- [Schema-Based Generation](Home#h-generate-data-from-a-custom-schema)
+- [Architecture](Home#architecture-overview)
+- [Use Cases](Home#real-world-use-cases)
+- [Roadmap](Home#roadmap)
+- [Contributing](Home#contribution-guide)
+- [FAQ](Home#faq)
