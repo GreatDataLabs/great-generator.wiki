@@ -9,6 +9,7 @@
 - [CDC Simulation](Home#cdc-simulation)
 - [Anomaly Injection](Home#anomaly-injection)
 - [Schema-Based Generation](Home#h-generate-data-from-a-custom-schema)
+- [Custom Relational Generation](Home#i-generate-referential-data-from-custom-tables)
 - [Architecture](Home#architecture-overview)
 - [Use Cases](Home#real-world-use-cases)
 - [Roadmap](Home#roadmap)

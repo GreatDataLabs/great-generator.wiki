@@ -83,6 +83,12 @@ Domain packs are the main value, but Great Generator can also generate sample da
 
 This is useful when you need quick type-aware sample rows without building a full domain pack.
 
+### Custom relational schema generation
+
+When users already have multiple tables and relationships, `generate_relational(...)` creates referentially valid data from those table schemas. Users provide table names, row counts, primary keys, and foreign keys. Great Generator returns one DataFrame per table.
+
+This matters because many teams need custom data shapes that are not covered by a prebuilt domain pack. It gives them the same parent-child consistency without forcing them to write a full generator.
+
 ### Scale profiles
 
 Scale profiles let users start quickly without choosing every table count manually. Typical usage looks like `scale="tiny"`, `scale="small"`, `scale="medium"`, or `scale="large"`.
@@ -319,6 +325,79 @@ print(sample.head())
 
 For Spark schemas, pass a PySpark StructType or an empty Spark DataFrame and provide or infer a SparkSession.
 
+
+### I. Generate referential data from custom tables
+
+Use this when you want your own multi-table schema instead of a prebuilt domain pack.
+
+```python
+from great_generator import generate_relational
+
+data = generate_relational(
+    tables={
+        "customers": {
+            "schema": "customer_id int primary key, name string, segment string",
+            "rows": 100000,
+        },
+        "orders": {
+            "schema": "order_id int primary key, customer_id int, order_date date, amount double",
+            "rows": 1000000,
+        },
+        "payments": {
+            "schema": "payment_id int primary key, order_id int, status string, paid_amount double",
+            "rows": 1000000,
+        },
+    },
+    relationships=[
+        "orders.customer_id -> customers.customer_id",
+        "payments.order_id -> orders.order_id",
+    ],
+)
+
+customers = data["customers"]
+orders = data["orders"]
+payments = data["payments"]
+```
+
+The output is a dictionary of DataFrames. That means users can decide how and where to write the data.
+
+For pandas:
+
+```python
+customers.to_csv("customers.csv", index=False)
+orders.to_parquet("orders.parquet")
+orders.to_json("orders.json", orient="records")
+```
+
+For Spark:
+
+```python
+data = generate_relational(
+    tables={
+        "customers": {
+            "schema": "customer_id int primary key, name string",
+            "rows": 100000,
+        },
+        "orders": {
+            "schema": "order_id int primary key, customer_id int references customers.customer_id",
+            "rows": 1000000,
+        },
+    },
+    engine="spark",
+)
+
+customers = data["customers"]
+orders = data["orders"]
+
+customers.write.mode("overwrite").parquet("s3a://bucket/demo/customers")
+orders.write.format("delta").mode("overwrite").save("dbfs:/Volumes/catalog/schema/volume/orders")
+orders.write.mode("overwrite").saveAsTable("demo.orders")
+```
+
+In Spark notebooks, `engine="spark"` tries to use the active SparkSession. In scripts or local PySpark applications, users can pass `spark=your_spark_session` explicitly.
+
+Generation and writing are separate by design. Great Generator creates the DataFrames, then users can write to CSV, JSON, Parquet, Delta, database tables, catalog tables, cloud storage, or any destination supported by their pandas or Spark runtime.
+
 ## Real-world use cases
 
 Great Generator is useful when teams need credible data for engineering work without production data access.
@@ -346,9 +425,13 @@ Common adoption scenarios:
 ```mermaid
 flowchart LR
     A["Public API"] --> B["Domain Packs"]
+    A --> O["Custom Relational Schemas"]
     B --> C["Relationship Graph"]
+    O --> C
     B --> D["Distribution Helpers"]
+    O --> D
     B --> E["Key Registry"]
+    O --> E
     C --> F["Pandas Engine"]
     D --> F
     E --> F
@@ -369,6 +452,7 @@ flowchart LR
 
 - **Public API**: The functions users call, such as `generate_domain`, `generate_from_schema`, `generate_cdc`, `list_domains`, and `export_data`.
 - **Domain packs**: Prebuilt industry-oriented generators such as ecommerce, banking, healthcare, telecom, logistics, and SaaS.
+- **Custom relational schemas**: User-provided tables, row counts, primary keys, and foreign keys for referential custom datasets.
 - **Relationship graph**: The dependency map that ensures parent tables are generated before child tables.
 - **Distribution helpers**: Utilities for weighted behavior, time patterns, skew, and realistic value ranges.
 - **Key registry**: Tracks generated primary keys so child tables can reference valid parent keys.
@@ -619,6 +703,10 @@ Yes. Use scale profiles such as `tiny`, `small`, `medium`, and `large`, or overr
 ### Can I inject bad data?
 
 Yes. Pass an `anomalies` dictionary to generate controlled nulls, duplicates, orphan keys, late records, outliers, skew, negative amounts, and invalid statuses.
+
+### Can I create referential data from my own tables?
+
+Yes. Use `generate_relational(...)` with a `tables` dictionary and optional `relationships`. It returns a dictionary of DataFrames, so you can write each table with native pandas or Spark APIs.
 
 ### Can I create my own domain pack?
 
