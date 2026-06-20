@@ -15,6 +15,9 @@
 - [Relationship-Aware Data Generation](Relationship-Aware-Data-Generation)
 - [CDC Simulation](CDC-Simulation)
 - [Anomaly Injection](Anomaly-Injection)
+- [Advanced Capabilities](Advanced-Capabilities)
+- [Dimensional and Data Vault Modeling](Dimensional-and-Data-Vault-Modeling)
+- [CLI and Dataset Recipes](CLI-and-Dataset-Recipes)
 
 ## Engines and Exports
 
