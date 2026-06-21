@@ -15,7 +15,6 @@ data = generate_domain(
     "banking",
     scale="small",
     realism="realistic",
-    seed=42,
 )
 
 customers = data["customers"]
@@ -36,7 +35,7 @@ customer_id | customer_name | email
 3           | Sophia Martin | sophia.martin4432@example.com
 ```
 
-The exact values depend on the seed, but the structure is stable: customers connect to accounts, accounts connect to transactions, and merchant/account/status values come from realistic domain references.
+The exact values vary by run unless you pass a seed, but the structure is stable: customers connect to accounts, accounts connect to transactions, and merchant/account/status values come from realistic domain references.
 
 ## Use pandas output directly
 
