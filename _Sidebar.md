@@ -5,6 +5,7 @@
 - [Home](Home)
 - [Problem Statement](Problem-Statement)
 - [Quick Start](Quick-Start-with-generate_from_schema)
+- [Generate Related Tables](Relationship-Aware-Data-Generation)
 - [Supported Schema Inputs](Supported-Schema-Input-Types)
 - [Function Comparison](Function-Comparison)
 

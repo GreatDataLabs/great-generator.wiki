@@ -25,6 +25,30 @@ df = generate_from_schema(schema, rows=1000)
 print(df.head())
 ```
 
+## Next: Generate related tables
+
+```python
+from great_generator import generate_relational
+
+data = generate_relational(
+    tables={
+        "customers": {
+            "schema": "customer_id int primary key, customer_name string",
+            "rows": 1000,
+        },
+        "orders": {
+            "schema": "order_id int primary key, customer_id int references customers.customer_id, order_amount double",
+            "rows": 5000,
+        },
+    }
+)
+
+customers_df = data["customers"]
+orders_df = data["orders"]
+```
+
+The returned dictionary keeps every table as a DataFrame while preserving declared relationships.
+
 ## Add business rules
 
 ```python
@@ -47,4 +71,4 @@ df.to_csv("customers.csv", index=False)
 df.to_parquet("customers.parquet", index=False)
 ```
 
-Next: [Supported Schema Input Types](Supported-Schema-Input-Types).
+Next: [Relationship-Aware Data Generation](Relationship-Aware-Data-Generation), then [Supported Schema Input Types](Supported-Schema-Input-Types).

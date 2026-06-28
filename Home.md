@@ -27,11 +27,12 @@ Teams often cannot copy production records into dev, QA, SIT, UAT, sandbox, demo
 
 1. [Problem Statement](Problem-Statement)
 2. [Quick Start with generate_from_schema](Quick-Start-with-generate_from_schema)
-3. [Supported Schema Input Types](Supported-Schema-Input-Types)
-4. [Realistic Mode](Realistic-Mode)
-5. [Custom Rules](Custom-Rules)
-6. [Writing Data to Files and Databases](Writing-Data-to-Files-and-Databases)
-7. [Data Quality and Edge Cases](Data-Quality-and-Edge-Cases)
+3. [Generate Related Tables](Relationship-Aware-Data-Generation)
+4. [Supported Schema Input Types](Supported-Schema-Input-Types)
+5. [Realistic Mode](Realistic-Mode)
+6. [Custom Rules](Custom-Rules)
+7. [Writing Data to Files and Databases](Writing-Data-to-Files-and-Databases)
+8. [Data Quality and Edge Cases](Data-Quality-and-Edge-Cases)
 
 ## Schema-first or domain-first?
 
