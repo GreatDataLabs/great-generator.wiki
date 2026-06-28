@@ -1,55 +1,44 @@
 # Great Generator Wiki
 
-Great Generator is a developer-first Python library for generating realistic synthetic enterprise datasets for Pandas, Spark, lakehouse demos, testing, benchmarking, teaching, hackathons, dashboards, and research.
+Great Generator helps engineers generate realistic synthetic data from schema definitions for lower environments, data pipelines, testing, demos, and analytics projects.
 
-> Faker gives you fake values. Great Generator gives you a believable enterprise data system.
+**Start here if you have a schema but do not have safe test data.**
 
-## What Great Generator does
+```python
+from great_generator import generate_from_schema
 
-Great Generator helps users create connected multi-table datasets with realistic values, primary-key/foreign-key relationships, domain behavior, CDC-style records, anomaly injection, labeled anomaly ground truth, SCD2 history, dimensional models, Data Vault models, scale profiles, recipes, CLI usage, and export support for CSV, JSON, Parquet, and Delta.
+schema = {
+    "customer_id": "string",
+    "customer_name": "string",
+    "age": "int",
+    "email": "string",
+    "balance": "float",
+    "created_at": "datetime",
+}
 
-## Who this Wiki is for
+df = generate_from_schema(schema, rows=1000)
+```
 
-This Wiki is useful for:
+## What it solves
 
-- data engineers building pipeline demos
-- analytics engineers building dashboard datasets
-- Spark and Databricks users testing lakehouse patterns
-- teachers and workshop speakers
-- hackathon teams
-- researchers
-- contributors who want to add new domains or features
+Teams often cannot copy production records into dev, QA, SIT, UAT, sandbox, demo, or performance environments. Great Generator creates fake, non-production data from your schema so you can test without waiting for a production extract.
 
 ## Start here
 
-1. [Quickstart](Quickstart)
-2. [Installation](Installation)
-3. [Core Concepts](Core-Concepts)
-4. [Realistic Value Generation](Realistic-Value-Generation)
-5. [Supported Domains](Supported-Domains)
-6. [Advanced Capabilities](Advanced-Capabilities)
-7. [Dimensional and Data Vault Modeling](Dimensional-and-Data-Vault-Modeling)
-8. [CLI and Dataset Recipes](CLI-and-Dataset-Recipes)
-9. [Examples and Tutorials](Examples-and-Tutorials)
+1. [Problem Statement](Problem-Statement)
+2. [Quick Start with generate_from_schema](Quick-Start-with-generate_from_schema)
+3. [Supported Schema Input Types](Supported-Schema-Input-Types)
+4. [Realistic Mode](Realistic-Mode)
+5. [Custom Rules](Custom-Rules)
+6. [Writing Data to Files and Databases](Writing-Data-to-Files-and-Databases)
+7. [Data Quality and Edge Cases](Data-Quality-and-Edge-Cases)
 
-## Important note
+## Schema-first or domain-first?
 
-Great Generator creates synthetic data from templates. It does not anonymize, de-identify, or transform real production data.
+- Use `generate_from_schema` for real project structures and lower-environment testing.
+- Use `generate_relational` when several custom tables need valid key relationships.
+- Use `generate_domain` for ready-made demonstrations, tutorials, and learning datasets.
 
-## Recommended navigation order
+## Important boundary
 
-- New users: [Installation](Installation) -> [Quickstart](Quickstart) -> [Supported Domains](Supported-Domains)
-- Data engineers: [Relationship-Aware Data Generation](Relationship-Aware-Data-Generation) -> [Spark Engine](Spark-Engine) -> [Export Formats](Export-Formats)
-- Lakehouse users: [Databricks and Delta Lake Usage](Databricks-and-Delta-Lake-Usage) -> [Microsoft Fabric / OneLake Usage](Microsoft-Fabric-OneLake-Usage)
-- Quality teams: [CDC Simulation](CDC-Simulation) -> [Anomaly Injection](Anomaly-Injection) -> [Advanced Capabilities](Advanced-Capabilities) -> [Testing and Reproducibility](Testing-and-Reproducibility)
-- Contributors: [Adding a New Domain Pack](Adding-a-New-Domain-Pack) -> [Adding Realistic Reference Values](Adding-Realistic-Reference-Values) -> [Contributor Guide](Contributor-Guide)
-
-
-## New in 0.1.1
-
-- Labeled anomaly ground truth through `_anomaly_labels`.
-- SCD2 history generation for temporal demos.
-- CLI and dataset recipes.
-- Dimensional model generation.
-- Data Vault model generation.
-- Advanced capability docs and RFC-backed roadmap items.
+Great Generator creates synthetic data. It does not anonymize, mask, de-identify, or transform real production data. Follow your organization's data governance, privacy, security, and compliance policies.

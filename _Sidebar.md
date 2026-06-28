@@ -3,37 +3,46 @@
 ## Start
 
 - [Home](Home)
-- [Quickstart](Quickstart)
-- [Installation](Installation)
-- [Core Concepts](Core-Concepts)
+- [Problem Statement](Problem-Statement)
+- [Quick Start](Quick-Start-with-generate_from_schema)
+- [Supported Schema Inputs](Supported-Schema-Input-Types)
+- [Function Comparison](Function-Comparison)
+
+## Schema Inputs
+
+- [Plain Dictionary](Plain-Dictionary-Schema)
+- [Rich Dictionary](Rich-Dictionary-Schema)
+- [Pandas](Pandas-Schema-Examples)
+- [PySpark StructType](PySpark-StructType-Examples)
+- [SQL DDL](SQL-DDL-Schema-Examples)
+- [JSON Schema](JSON-Schema-Examples)
+- [YAML Schema Profile](YAML-Schema-Profile-Examples)
+
+## Generation Quality
+
+- [Realistic Mode](Realistic-Mode)
+- [Custom Rules](Custom-Rules)
+- [Data Quality and Edge Cases](Data-Quality-and-Edge-Cases)
+- [API Reference](API-Reference)
+
+## Workflows
+
+- [Schema Examples](generate_from_schema-Examples)
+- [Writing Data](Writing-Data-to-Files-and-Databases)
+- [Data Engineering Use Cases](Data-Engineering-Use-Cases)
+- [Lower Environment Testing](Lower-Environment-Testing)
+- [ETL and Pipeline Testing](ETL-and-Pipeline-Testing)
+- [Lakehouse and Warehouse](Lakehouse-and-Warehouse-Examples)
+
+## Ready-Made Data
+
+- [Domain Examples](Generate-from-Domain-Examples)
 - [Supported Domains](Supported-Domains)
-
-## Product Concepts
-
-- [Realistic Value Generation](Realistic-Value-Generation)
-- [Faker vs Great Generator](Faker-vs-Great-Generator)
-- [Relationship-Aware Data Generation](Relationship-Aware-Data-Generation)
 - [CDC Simulation](CDC-Simulation)
 - [Anomaly Injection](Anomaly-Injection)
-- [Advanced Capabilities](Advanced-Capabilities)
-- [Dimensional and Data Vault Modeling](Dimensional-and-Data-Vault-Modeling)
-- [CLI and Dataset Recipes](CLI-and-Dataset-Recipes)
 
-## Engines and Exports
+## Project
 
-- [Pandas Engine](Pandas-Engine)
-- [Spark Engine](Spark-Engine)
-- [Export Formats](Export-Formats)
-- [Databricks and Delta Lake Usage](Databricks-and-Delta-Lake-Usage)
-- [Microsoft Fabric / OneLake Usage](Microsoft-Fabric-OneLake-Usage)
-
-## Learn and Build
-
-- [Examples and Tutorials](Examples-and-Tutorials)
-- [Benchmarking](Benchmarking)
-- [Adding a New Domain Pack](Adding-a-New-Domain-Pack)
-- [Adding Realistic Reference Values](Adding-Realistic-Reference-Values)
-- [Testing and Reproducibility](Testing-and-Reproducibility)
-- [Contributor Guide](Contributor-Guide)
-- [Roadmap](Roadmap)
 - [FAQ](FAQ)
+- [Roadmap](Roadmap)
+- [Contributor Guide](Contributor-Guide)

@@ -1,29 +1,41 @@
 # FAQ
 
-## Is Great Generator a data anonymization tool?
+## Is this a production-data anonymization tool?
 
-No. Great Generator creates synthetic data from templates. It does not anonymize or transform real production data.
+No. Great Generator creates synthetic data and does not transform production records.
 
-## Is this just a wrapper around Faker?
+## What should industry users start with?
 
-No. Faker can generate individual values. Great Generator creates connected enterprise datasets with domain behavior, relationships, CDC, anomalies, and export support.
+Start with `generate_from_schema` when you already know the expected table structure.
 
-## Can I use this for Databricks demos?
+## Which schema inputs work today?
 
-Yes. Great Generator is designed to support Spark, Parquet, Delta, and lakehouse-style workflows.
+Plain mappings, Pandas dtype mappings and DataFrames, compact DDL, PySpark StructType and DataFrames, TableSchema, and DomainSchema. See the [support matrix](Supported-Schema-Input-Types).
 
-## Can I use this for Microsoft Fabric demos?
+## Does full SQL CREATE TABLE work?
 
-Yes. You can generate CSV or Parquet data and use it in Fabric Lakehouse, OneLake, notebooks, or Power BI demos.
+Not yet. Use compact column DDL or a Python mapping.
 
-## Can I add a new industry domain?
+## Are JSON Schema and YAML schema files supported?
 
-Yes. Add a new domain pack with entities, relationships, realistic values, tests, and documentation.
+Not as `generate_from_schema` inputs. They are planned. JSON, TOML, and simple YAML dataset recipes are a separate supported feature.
 
-## Does seed need to be provided?
+## Can it return Spark DataFrames?
 
-No. Seed is optional. Use it when you want deterministic output for tests, tutorials, or research.
+Yes, when Spark context is available or `engine="spark"` is selected. Single-table arbitrary-schema generation currently creates values locally before creating the Spark DataFrame.
 
-## Can I write to my own storage or database?
+## Can I write to CSV, Parquet, Delta, databases, S3, ADLS, or GCS?
 
-Yes. Great Generator returns pandas or Spark DataFrames, so you can write using native DataFrame APIs to CSV, JSON, Parquet, Delta, databases, or managed catalogs supported by your environment.
+Yes, through normal Pandas or Spark writers and separately installed connectors. Great Generator does not configure credentials or platform permissions.
+
+## Is a seed mandatory?
+
+No. Use a seed only when repeatable output matters for a test, benchmark, or experiment.
+
+## Can it generate millions of rows?
+
+Row-count capability depends on engine, schema, memory, compute, and storage. Use chunking or Spark-native domain generation for very large workloads and benchmark in your own environment.
+
+## When should I use domain packs?
+
+Use `generate_domain` for ready-made demos, learning, tutorials, and examples where you do not already have a schema.
