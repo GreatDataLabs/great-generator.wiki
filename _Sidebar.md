@@ -8,6 +8,7 @@
 - [Generate Related Tables](Relationship-Aware-Data-Generation)
 - [Supported Schema Inputs](Supported-Schema-Input-Types)
 - [Function Comparison](Function-Comparison)
+- [Getting Started](Getting-Started)
 
 ## Schema Inputs
 
@@ -24,6 +25,8 @@
 - [Realistic Mode](Realistic-Mode)
 - [Custom Rules](Custom-Rules)
 - [Data Quality and Edge Cases](Data-Quality-and-Edge-Cases)
+- [Advisors](Advisors)
+- [Plans and Tags](Plans-and-Tags)
 - [API Reference](API-Reference)
 
 ## Workflows
@@ -44,6 +47,7 @@
 
 ## Project
 
+- [Architecture](Architecture)
 - [FAQ](FAQ)
 - [Roadmap](Roadmap)
 - [Contributor Guide](Contributor-Guide)

@@ -33,12 +33,14 @@ Teams often cannot copy production records into dev, QA, SIT, UAT, sandbox, demo
 6. [Custom Rules](Custom-Rules)
 7. [Writing Data to Files and Databases](Writing-Data-to-Files-and-Databases)
 8. [Data Quality and Edge Cases](Data-Quality-and-Edge-Cases)
+9. [AI advisor layer](Advisors)
 
 ## Schema-first or domain-first?
 
 - Use `generate_from_schema` for real project structures and lower-environment testing.
 - Use `generate_relational` when several custom tables need valid key relationships.
 - Use `generate_domain` for ready-made demonstrations, tutorials, and learning datasets.
+- Use the optional advisor layer to create editable plans, column tags, and realism reviews before deterministic generation.
 
 ## Important boundary
 

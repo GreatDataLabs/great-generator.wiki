@@ -13,6 +13,7 @@ generate_from_schema(
     realism="realistic",
     domain=None,
     custom_rules=None,
+    plan=None,
     realistic=None,
     validate=False,
     return_report=False,
@@ -30,15 +31,33 @@ generate_from_schema(
 | `realism` | `realistic` or `placeholder` |
 | `domain` | Optional semantic preset |
 | `custom_rules` | Per-column generation rules |
+| `plan` | Optional `GenerationPlan` from `infer_generation_plan(...)` |
 | `realistic` | Backward-compatible boolean mode override |
 | `validate` | Run supported validation |
 | `return_report` | Return `(data, report)` |
+
+## Advisor APIs
+
+Advisors are optional and run before generation. They produce JSON artifacts that can be inspected, edited, saved, and reused.
+
+```python
+from great_generator import generate_from_schema, infer_generation_plan
+
+schema = "customer_id int, customer_name string, email string"
+plan = infer_generation_plan(schema, advisor="none")
+df = generate_from_schema(schema, rows=1000, plan=plan)
+```
+
+See [Advisors](Advisors) and [Plans and Tags](Plans-and-Tags).
 
 ## Related APIs
 
 | API | Purpose |
 |---|---|
 | `explain_generation_plan` | Show inferred semantic behavior |
+| `infer_generation_plan` | Create an editable generation plan |
+| `tag_schema` | Create editable column tags |
+| `review_realism` | Review a generated sample against a plan |
 | `validate_generated_data` | Validate schema-generated Pandas data |
 | `generate_relational` | Generate custom related tables |
 | `generate_domain` | Generate a ready-made domain pack |
