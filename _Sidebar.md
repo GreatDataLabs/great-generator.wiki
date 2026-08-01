@@ -16,7 +16,7 @@
 - [Rich Dictionary](Rich-Dictionary-Schema)
 - [Pandas](Pandas-Schema-Examples)
 - [PySpark StructType](PySpark-StructType-Examples)
-- [SQL DDL](SQL-DDL-Schema-Examples)
+- [Contracts and SQL DDL](SQL-DDL-Schema-Examples)
 - [JSON Schema](JSON-Schema-Examples)
 - [YAML Schema Profile](YAML-Schema-Profile-Examples)
 

@@ -2,10 +2,19 @@
 
 The roadmap keeps schema-based lower-environment generation at the center.
 
+## Completed contract foundation
+
+- canonical contract model
+- `parse_ddl(...)` for documented SQL `CREATE TABLE` ingestion
+- stable contract hashing
+- strict and permissive parser diagnostics
+- single-table contract generation through `generate_from_schema(...)`
+
 ## Schema ingestion
 
 - rich inline schema metadata
-- full SQL `CREATE TABLE` parsing with dialect adapters
+- additional SQL dialect coverage beyond the documented ANSI/Spark/Databricks subset
+- JSON Schema, dbt schema files, Avro, OpenAPI, and catalog metadata ingestion
 - JSON Schema and schema files
 - YAML schema profiles
 - column-list inference

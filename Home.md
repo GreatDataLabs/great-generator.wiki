@@ -5,7 +5,7 @@ Great Generator helps engineers generate realistic synthetic data from schema de
 **Start here if you have a schema but do not have safe test data.**
 
 ```python
-from great_generator import generate_from_schema
+from great_generator import generate_from_schema, parse_ddl
 
 schema = {
     "customer_id": "string",
@@ -45,3 +45,8 @@ Teams often cannot copy production records into dev, QA, SIT, UAT, sandbox, demo
 ## Important boundary
 
 Great Generator creates synthetic data. It does not anonymize, mask, de-identify, or transform real production data. Follow your organization's data governance, privacy, security, and compliance policies.
+
+
+## Contract-first SQL DDL
+
+Use `parse_ddl(...)` to convert SQL `CREATE TABLE` DDL into canonical contracts with stable hashes, keys, relationships, and structured parser diagnostics. See [SQL DDL Schema Examples](SQL-DDL-Schema-Examples).

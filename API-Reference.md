@@ -1,5 +1,18 @@
 # API Reference
 
+## `parse_ddl`
+
+Parses SQL `CREATE TABLE` DDL into a canonical `ContractSchema`.
+
+```python
+from great_generator import parse_ddl
+
+contract = parse_ddl(ddl_text, dialect="databricks", strict=True)
+print(contract.fingerprint())
+```
+
+Supported dialect values are `"ansi"`, `"spark"`, and `"databricks"` for the documented subset. Strict mode raises structured diagnostics for unsupported contract-affecting syntax.
+
 ## `generate_from_schema`
 
 ```python
@@ -22,8 +35,8 @@ generate_from_schema(
 
 | Parameter | Meaning |
 |---|---|
-| `schema` | Supported schema input |
-| `rows` | Row count, or table-count mapping for `DomainSchema` |
+| `schema` | Supported schema input, including a parsed `ContractSchema` from `parse_ddl(...)` |
+| `rows` | Row count, or table-count mapping for `DomainSchema` and multi-table `ContractSchema` |
 | `seed` | Optional reproducibility seed |
 | `engine` | `auto`, `pandas`, or `spark` |
 | `spark` | Optional SparkSession |
@@ -59,6 +72,7 @@ See [Advisors](Advisors) and [Plans and Tags](Plans-and-Tags).
 | `tag_schema` | Create editable column tags |
 | `review_realism` | Review a generated sample against a plan |
 | `validate_generated_data` | Validate schema-generated Pandas data |
+| `parse_ddl` | Parse SQL CREATE TABLE DDL into a canonical contract |
 | `generate_relational` | Generate custom related tables |
 | `generate_domain` | Generate a ready-made domain pack |
 | `generate_cdc` | Generate CDC records |
