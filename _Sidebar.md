@@ -6,6 +6,7 @@
 - [Problem Statement](Problem-Statement)
 - [Quick Start](Quick-Start-with-generate_from_schema)
 - [Generate Related Tables](Relationship-Aware-Data-Generation)
+- [Query-Aware Generation](Query-Aware-Generation)
 - [Supported Schema Inputs](Supported-Schema-Input-Types)
 - [Function Comparison](Function-Comparison)
 - [Getting Started](Getting-Started)
@@ -17,6 +18,7 @@
 - [Pandas](Pandas-Schema-Examples)
 - [PySpark StructType](PySpark-StructType-Examples)
 - [Contracts and SQL DDL](SQL-DDL-Schema-Examples)
+- [Schema Generation](Schema-Generation)
 - [JSON Schema](JSON-Schema-Examples)
 - [YAML Schema Profile](YAML-Schema-Profile-Examples)
 
@@ -32,6 +34,7 @@
 ## Workflows
 
 - [Schema Examples](generate_from_schema-Examples)
+- [Relational Generation](Relational-Generation)
 - [Writing Data](Writing-Data-to-Files-and-Databases)
 - [Data Engineering Use Cases](Data-Engineering-Use-Cases)
 - [Lower Environment Testing](Lower-Environment-Testing)

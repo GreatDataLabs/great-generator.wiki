@@ -14,7 +14,7 @@ Plain mappings, Pandas dtype mappings and DataFrames, compact DDL, PySpark Struc
 
 ## Does full SQL CREATE TABLE work?
 
-Not yet. Use compact column DDL or a Python mapping.
+Yes, for the documented SQL DDL subset. Use `parse_ddl(...)` for SQL `CREATE TABLE` contracts, or use compact column DDL and Python mappings for simpler schemas.
 
 ## Are JSON Schema and YAML schema files supported?
 
@@ -51,3 +51,27 @@ Yes. Use Ollama with a local model. llama.cpp is reserved as a clear stub for la
 ## Is generation reproducible when using an advisor?
 
 Yes. Advisors produce artifacts such as `GenerationPlan`. Generation consumes the plan. The same plan, seed, schema, and arguments produce the same output.
+
+## Does query-aware generation change default behavior?
+
+No. Query-aware generation is optional. Existing generation behavior is unchanged unless you provide `required_values`, `partition_by`, `target_selectivity`, `ensure_join_coverage`, or `query_profile`.
+
+## Does Great Generator parse my SQL queries?
+
+Not in this version. You provide the required values, partition dates, and selectivity targets manually. SQL parsing may be added later as an optional feature.
+
+## Does query-aware generation reproduce production performance?
+
+No. It helps synthetic data match query values, partition dates, and join paths. It does not guarantee identical production performance because file layout, table statistics, clustering, caching, concurrency, warehouse size, and query engine configuration also affect runtime.
+
+## What is the difference between required values and filters?
+
+`required_values` means the generated data must contain those values. It does not mean Great Generator is executing a SQL filter. The term is used because it is easier to understand for test-data generation.
+
+## Can required values include other random values too?
+
+Yes. Required values make sure specific values appear. Other generated values may also appear unless the user explicitly configures otherwise.
+
+## Can I use query-aware generation with relational data?
+
+Yes. Use table-qualified names such as `dim_member.region` or `dim_product.product_type`. Use `ensure_join_coverage=True` when you need matching fact rows for required dimension values.
